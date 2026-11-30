@@ -102,6 +102,7 @@ setMethod("cutting",
 #' @param width graph width
 #' @param height graph height
 #' @param hover_msg whether to remind the user that they can hover over nodes
+#' @param plotcheck if TRUE (default), prevents time-consuming plot of whole tree and restricts to upper levels instead
 #' @details plots an object of class nicetree as a network, with some display options.
 #' Users can hover over nodes to display textual information that would otherwise clutter up the graph.
 #' @aliases plot
@@ -117,12 +118,15 @@ setMethod("plot",
                    leaf_label=FALSE, stem_label=TRUE,
                    include_names=FALSE,
                    text_size=10, text_angle=45,
-                   width=500, height=500, hover_msg=TRUE) {
+                   width=500, height=500, hover_msg=TRUE,
+                   plotcheck=TRUE) {
 
-            if (identical(unique(x@lev),c(0,1,2,3))) {
-              message("Plotting the whole tree is too time-consuming; restricting to upper levels")
-              x <- cutting(x, "root")
+            if (plotcheck==TRUE) {
+              if (identical(unique(x@lev),c(0,1,2,3))) {
+                message("Plotting the whole tree is too time-consuming; restricting to upper levels")
+                x <- cutting(x, "root")
               } # dont want to plot everything
+            }
 
             if (hover_msg) message("Remember you can hover over nodes to see text")
 
