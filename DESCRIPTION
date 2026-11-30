@@ -7,6 +7,7 @@ Authors@R: person("J", "Matthews", email = "jnmatt212@gmail.com",
 Imports: tidyr, rlang, plotly, dplyr, purrr, methods,  stringr, graphlayouts, igraph
 Description: Plots networks and subnetworks with NICE documents organised in a hierarchy. 
 License: GPL (>= 3)
+Collate: nicetree_class.R nicetree_constructor.R make_ATC_df.r mixedtree_class.R
 Encoding: UTF-8
 LazyData: true
 URL: https://github.com/jnm212/visNICE, https://jnm212.github.io/visNICE/
