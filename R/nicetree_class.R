@@ -154,6 +154,13 @@ setMethod("plot",
 
             G <- igraph::graph.adjacency(A)
 
+# TODO: make this work?:
+#      ggraph(G, layout = 'dendrogram', circular = TRUE) + geom_edge_diagonal()
+# NB from  https://r-graph-gallery.com/335-custom-ggraph-dendrogram.html
+
+
+
+
             if (circle) {
               #            L <- igraph::layout_as_tree(G,circular=TRUE)
               L <- graphlayouts::layout_with_centrality(G, cent=4-x@lev)  #, cent=c(8.2,8,6,5,3,1)[x@lev+1])
