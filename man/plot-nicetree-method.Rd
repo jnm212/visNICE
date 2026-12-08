@@ -16,7 +16,8 @@
   text_angle = 45,
   width = 500,
   height = 500,
-  hover_msg = TRUE
+  hover_msg = TRUE,
+  plotcheck = TRUE
 )
 }
 \arguments{
@@ -41,6 +42,8 @@
 \item{height}{graph height}
 
 \item{hover_msg}{whether to remind the user that they can hover over nodes}
+
+\item{plotcheck}{if TRUE (default), prevents time-consuming plot of whole tree and restricts to upper levels instead}
 }
 \value{
 object of class plotly

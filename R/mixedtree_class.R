@@ -7,6 +7,9 @@ setGeneric("parents",  function(h,  ...){print(NULL)})
 # uses ATC hierarchy instead of nice hierarchy for display
 
 #' @export
+#' @title class to represent a tree with ATC hierarchy but NICE documentation nodes
+#' @slot ATC bla
+#' @slot whichlevs bla
 setClass("mixedtree",
          representation(
            ATC="character",
@@ -19,6 +22,14 @@ setClass("mixedtree",
 #################################
 
 #' @export
+#' @title take a cutting from a tree (object of class mixedtree)
+#' @description A subtree is formed with the specified node at the root.
+#' This is a 'cutting': all nodes that are not descendents of the specified node are eliminated.
+#' The function returns a (smaller) tree (object of class mixedtree), with the specified node as the root.
+#' @param h an object of class mixedtree
+#' @param nodelabel node of interest
+#' @aliases cutting
+#' @returns object of class mixedtree
 setMethod("cutting",
           signature=c("mixedtree"),
 
@@ -84,7 +95,7 @@ mixedtree <- function(whichlevs=c(2,3,5),
   # abandoned in favour of following:
 
   dfh <- make_ATC_df(whichlevs=whichlevs)
-  # should be able to access ATCdata which is included in sysdata.rdata in this package
+  # should be able to access ATCdata which is included in sysdata.rda in this package
   # make_ATC_df() is pulled from visATC (not one of its exported functions so using a copy)
   # don't want to import anything else from visATC because of similarity of function names
 
