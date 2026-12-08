@@ -24,9 +24,12 @@ ignore_unused_imports <- function() {
 #' @importFrom dplyr last
 #' @importFrom methods show
 #' @importFrom methods new
+#' @importFrom methods callNextMethod
 #' @importFrom utils data
 #' @importFrom rlang .data
 #' @importFrom methods as
 #' @importFrom graphics text
+#' @importFrom forcats lvls_revalue
+#' @importFrom forcats as_factor
 
 NULL
