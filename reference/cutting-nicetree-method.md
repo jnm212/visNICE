@@ -32,22 +32,22 @@ object of class nicetree
 h <- nicetree()
 (h)
 #> 
-#>  total number of nodes:  4871
+#>  total number of nodes:  4881
 #>  total number of levels (excluding 0):  
 #>  number of nodes by level :
 #>    0    1    2    3 
-#>    1   16  176 4679 
+#>    1   16  176 4689 
 #> 
 #>  Root node :  root ( root )
 #>  First layer nodes : BLOODA CANCER CARDIO DIABET DIGEST FERTIL GYNAEC INFECT KIDNEY LIVERC MENTAL MUSCUL NEUROL RESPIR SKINCO UROLOG
 subh <- cutting(h, "CANCER")
 (subh)
 #> 
-#>  total number of nodes:  879
+#>  total number of nodes:  883
 #>  total number of levels (excluding 0):  
 #>  number of nodes by level :
 #>   1   2   3 
-#>   1  27 852 
+#>   1  27 856 
 #> 
 #>  Root node :  CANCER ( Cancer )
 #>  First layer nodes : Bltc Blddc Babmc Brnc Brsc Crvc Clrc Cmoc Endc Gbct Hanc Lvrcnc Lngc Mtst Nrnt Ospc Ovrc Pncc Patc Prtc Prsc Rnlc Srcm Skncnc Stmc Thyc Uatc

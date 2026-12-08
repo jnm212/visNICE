@@ -27,11 +27,11 @@ prints summary to console
 h <- nicetree()
 (h)
 #> 
-#>  total number of nodes:  4871
+#>  total number of nodes:  4881
 #>  total number of levels (excluding 0):  
 #>  number of nodes by level :
 #>    0    1    2    3 
-#>    1   16  176 4679 
+#>    1   16  176 4689 
 #> 
 #>  Root node :  root ( root )
 #>  First layer nodes : BLOODA CANCER CARDIO DIABET DIGEST FERTIL GYNAEC INFECT KIDNEY LIVERC MENTAL MUSCUL NEUROL RESPIR SKINCO UROLOG
