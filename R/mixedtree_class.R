@@ -137,7 +137,7 @@ mixedtree <- function(whichlevs=c(2,3,5),
                      by="TA_code") #get the title and verbose type
 
 
-  subdf$combin <- purrr::map_chr(subdf$Title,
+  subdf$combin <- purrr::map_lgl(subdf$Title,
                                  .f=function(x) {
                                    #   x <- gsub("<96>"," ",y)
                                    if (is.na(x)) {
