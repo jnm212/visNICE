@@ -35,11 +35,5 @@ make a mixedtree
 
 ``` r
 h <- mixedtree() #uses default ATC levels c(2,3,5)
-#> Error in purrr::map_chr(subdf$Title, .f = function(x) {    if (is.na(x)) {        return(FALSE)    }    else {        x <- substr(x, 1, regexpr("for", x) - 1)        length(stringr::str_split_1(x, " ")) > 2    }}): ℹ In index: 1.
-#> Caused by error:
-#> ! Can't coerce from a logical value to a string.
 h2 <- mixedtree(whichlevs=c(3,4,5)) # alternative choice of levels
-#> Error in purrr::map_chr(subdf$Title, .f = function(x) {    if (is.na(x)) {        return(FALSE)    }    else {        x <- substr(x, 1, regexpr("for", x) - 1)        length(stringr::str_split_1(x, " ")) > 2    }}): ℹ In index: 1.
-#> Caused by error:
-#> ! Can't coerce from a logical value to a string.
 ```
