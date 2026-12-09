@@ -2,7 +2,13 @@
 # NB: so far specification allows 3 levels only (3:5) or (2,3,5)
 
 setGeneric("leaves",  function(h,  ...){print(NULL)})
+
+#' @export
+#' @rdname span
+#' @param h tree object
+#' @param ... other parameters
 setGeneric("span",  function(h,  ...){print(NULL)})
+
 setGeneric("parents",  function(h,  ...){print(NULL)})
 # uses ATC hierarchy instead of nice hierarchy for display
 
@@ -22,14 +28,11 @@ setClass("mixedtree",
 #################################
 
 #' @export
-#' @title take a cutting from a tree (object of class mixedtree)
-#' @description A subtree is formed with the specified node at the root.
-#' This is a 'cutting': all nodes that are not descendents of the specified node are eliminated.
-#' The function returns a (smaller) tree (object of class mixedtree), with the specified node as the root.
-#' @param h an object of class mixedtree
-#' @param nodelabel node of interest
-#' @aliases cutting
-#' @returns object of class mixedtree
+#' @description see above
+#' @rdname cutting
+#' @examples
+#' h2 <- mixedtree() |> cutting("L01")
+#' (h2)
 setMethod("cutting",
           signature=c("mixedtree"),
 
@@ -68,10 +71,19 @@ setMethod("cutting",
 
 ####################################
 
+#' @export
+#' @rdname plot
+#' @param x a tree object
+#' @param y not used
+#' @param ... arguments above
+#' @examples
+#' h2 <- mixedtree()
+#' cutting(h2, "L01") |> plot(circle=FALSE)
 setMethod("plot",
           "mixedtree",
-          function(x) {
+          function(x, ...) {
             callNextMethod(x=x,
+                           ...,
                            plotcheck=FALSE)
             # atc hierarchy is small for this - don't need to prevent full plot
 
@@ -81,8 +93,17 @@ setMethod("plot",
 #############################
 ## constructor
 
-### ' @importFrom visTAC make_ATC_df
-
+#' @export
+#' @title constructor for mixedtree objects
+#' @details make a mixedtree
+#' @param whichlevs currently a choice of ATC levels (2,3,5) or (3,4,5)
+#' @param spanner whether to return a tree containing only branches with leaves (default is TRUE)
+#' @param verbose whether to print details of processing to console (default is FALSE)
+#' @returns an object of class mixedtree
+#' @examples
+#' h <- mixedtree() #uses default ATC levels c(2,3,5)
+#' h2 <- mixedtree(whichlevs=c(3,4,5)) # alternative choice of levels
+#'
 mixedtree <- function(whichlevs=c(2,3,5),
                       spanner=TRUE,
                       verbose=FALSE) {
@@ -162,7 +183,7 @@ mixedtree <- function(whichlevs=c(2,3,5),
 
   subdf$lab[subdf$lab=="0"] <- "root"
 
-  h2 <- new("mixedtree",
+  h <- new("mixedtree",
             ATC = subdf$ATC,
             pnode = subdf$pnode,
             node = subdf$node,
@@ -178,12 +199,19 @@ mixedtree <- function(whichlevs=c(2,3,5),
 
 
   if (spanner==TRUE) {
-    if (verbose==TRUE)  print("Applying function to remove branches with no leaves (that is, no NICE documents)")
-    h2 <- span(h2)
+
+    if (verbose==TRUE)  {
+      print("*******************************")
+      print("Applied function to remove branches with no leaves (that is, no NICE documents)")
+      print("Before:")
+      print(h)
+      print("After:")
+      print(span(h))
+    }
+    h <- span(h)
   }
 
-
-  return(h2)
+  return(h)
 
 }
 
@@ -198,8 +226,23 @@ setMethod("leaves", "mixedtree",
 
 ###################################
 
-# return tree with all branches that don't terminate with leaves,
-# or the complement : remove all branches that do
+
+#' @export
+#' @title Prune tree to branches that span the tree
+#' @description Prunes the tree in such a way that only branches that span the tree (branches that terminate in leaves) are retained.
+#' The purpose is to reduce clutter from any plot of the tree, since it is the leaves (document titles) that are of interest.
+#' @rdname span
+#' @param h a tree object
+#' @param complement return the tree complement instead (default is FALSE)
+#' @examples
+#' h <- mixedtree(spanner=FALSE)
+#' (h)
+#' # make a tree with all branches present
+#' h2 <- span(h)
+#' (h2)
+#' # keeps branches with leaves only
+#' # this is the default action when creating a mixedtree object
+#'
 setMethod("span", "mixedtree",
           function(h, complement=FALSE) {
 
@@ -268,4 +311,16 @@ setAs("mixedtree", "data.frame",
 
         return(df)
       })
+
+##################################################
+
+#' @export
+#' @rdname show
+setMethod("show",
+          "mixedtree",
+          function(object) {
+            callNextMethod(object)
+          }
+          )
+
 

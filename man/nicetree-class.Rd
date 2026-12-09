@@ -3,9 +3,9 @@
 \docType{class}
 \name{nicetree-class}
 \alias{nicetree-class}
-\title{class to represent a tree for nice hierarchy}
+\title{class to represent a tree with NICE hierarchy and NICE documentation nodes}
 \description{
-class to represent a tree for nice hierarchy
+class to represent a tree with NICE hierarchy and NICE documentation nodes
 }
 \section{Slots}{
 
