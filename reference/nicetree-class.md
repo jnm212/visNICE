@@ -1,6 +1,7 @@
-# class to represent a tree for nice hierarchy
+# class to represent a tree with NICE hierarchy and NICE documentation nodes
 
-class to represent a tree for nice hierarchy
+class to represent a tree with NICE hierarchy and NICE documentation
+nodes
 
 ## Slots
 

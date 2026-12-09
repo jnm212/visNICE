@@ -2,18 +2,23 @@
 
 ## All functions
 
-- [`cutting(`*`<mixedtree>`*`)`](https://jnm212.github.io/visNICE/reference/cutting-mixedtree-method.md)
-  : take a cutting from a tree (object of class mixedtree)
-- [`cutting(`*`<nicetree>`*`)`](https://jnm212.github.io/visNICE/reference/cutting-nicetree-method.md)
-  : take a cutting from a tree (object of class nicetree)
+- [`cutting()`](https://jnm212.github.io/visNICE/reference/cutting.md) :
+  take a cutting from a tree
 - [`mixedtree-class`](https://jnm212.github.io/visNICE/reference/mixedtree-class.md)
   : class to represent a tree with ATC hierarchy but NICE documentation
   nodes
+- [`mixedtree()`](https://jnm212.github.io/visNICE/reference/mixedtree.md)
+  : constructor for mixedtree objects
 - [`nicetree-class`](https://jnm212.github.io/visNICE/reference/nicetree-class.md)
-  : class to represent a tree for nice hierarchy
+  : class to represent a tree with NICE hierarchy and NICE documentation
+  nodes
 - [`nicetree()`](https://jnm212.github.io/visNICE/reference/nicetree.md)
   : constructor for nicetree objects
-- [`plot(`*`<nicetree>`*`)`](https://jnm212.github.io/visNICE/reference/plot-nicetree-method.md)
+- [`plot(`*`<nicetree>`*`)`](https://jnm212.github.io/visNICE/reference/plot.md)
+  [`plot(`*`<mixedtree>`*`)`](https://jnm212.github.io/visNICE/reference/plot.md)
   : plot the tree as a network graph
-- [`show(`*`<nicetree>`*`)`](https://jnm212.github.io/visNICE/reference/show-nicetree-method.md)
-  : summarise nicetree object
+- [`show(`*`<nicetree>`*`)`](https://jnm212.github.io/visNICE/reference/show.md)
+  [`show(`*`<mixedtree>`*`)`](https://jnm212.github.io/visNICE/reference/show.md)
+  : summarise tree object
+- [`span()`](https://jnm212.github.io/visNICE/reference/span.md) : Prune
+  tree to branches that span the tree
