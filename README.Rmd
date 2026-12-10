@@ -1,0 +1,116 @@
+
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
+)
+```
+
+
+# visNICE
+
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/jnm212/visNICE/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/jnm212/visNICE/actions/workflows/R-CMD-check.yaml)
+<!-- badges: end -->
+
+The goal of visNICE is to display the a list publications produced by NICE (UK National Institute for Health and Care Excellence) in the form of network graphs. The list of publications can be found (and browsed with list boxes) at:
+
+https://www.nice.org.uk/guidance/conditions-and-diseases
+
+visNICE relates these results in a network form on a graph form as an alternative means of browsing. 
+
+Each NICE report has a prefix which indicates its type, as follows:
+
+* NG - Nice Guidance
+* TA - Technology Assessment
+* HST - Highly Specialised Technology
+* CSG - Cancer Service Guideline
+* HTG - HealthTech Guidance
+* CG - Clinical Guideline
+
+The current version of visNICE organises the networks in two ways, either.
+
+- in the hierarchy produced by NICE (with associated class `nicetree`).
+
+- in a hierarchy determined by the Anatomical Therapeutic Classification (ATC) System, using a 3 level subset of the available 5 levels (with associated class `nicetree2`).
+
+## Installation
+
+You can install the development version of visNICE from [GitHub](https://github.com/) with:
+
+``` r
+# install.packages("pak")
+pak::pak("jnm212/visNICE")
+```
+
+
+
+## Examples
+
+First we make a tree that holds all the information. Typing the name of the tree gives a summary of the hierarchy, including a list of nodes in the first layer:
+
+```{r NICE-intro}
+library(visNICE)
+
+h <- nicetree() # organised by NICE hierarchy
+(h) # summarise
+
+```
+
+We could plot the whole tree, but because that operation is too time-consuming, visNICE restricts the full-tree plot to the top layers.
+
+```{r, label= firstplot}
+plot(h) 
+```
+
+Now we can take a 'cutting' from the tree, which means there is less information to display, and the whole cutting or subtree will be shown. Here we choose urological conditions (UROLOG) as the root node. First we make a new smaller tree with the cutting command, summarise it, and then plot it. When used interactively, hovering over the nodes in the tree would show the listed reports.
+
+```{r example2}
+h_uro <- cutting(h, "UROLOG")
+h_uro
+plot(h_uro)
+```
+
+You might want to look at a 'more specific' node. Here we use an alternative command with a pipe (|>), to avoid creating an extra object (the smaller tree).
+
+```{r example3}
+
+cutting(h, "Prsc") |> plot()
+
+```
+
+Alternatively we can organise the hierarchy using the ATC system, which has potentially more informative as it has 5 levels. At the present time, *visNICE* allows for two options using a three-level hierarchy taken from the ATC (levels (3,4,5) or levels (2,3,5)).
+
+Using the ATC system requires matching the NICE document to an ATC code and a match is not guaranteed. All known unmatched documents can be reported to the console with the `verbose` argument, but they're not plotted. Some drugs can be members of more than one ATC group. 
+
+Also, at the present time combination therapies (which would match one-to-many to ATC codes) are dealt with by assuming the first drug in the report is the primary therapy and only this is matched to the ATC. The system makes an automated guess at what are combination therapies based on the report title, and these are marked with an asterisk in the leaf labels of the plots.
+
+```{r ATC-intro}
+
+h2a <- nicetree2(whichlevs=c(2,3,5)) 
+# the class <nicetree2> uses the ATC hierarchy
+#default uses ATC levels 2,3,5
+(h2a) #summary
+
+h2b <- nicetree2(whichlevs=c(3,4,5))
+# alternative choice of levels
+(h2b) #summary
+
+h2a |> plot()
+h2b |> plot(circle=F)
+
+```
+
+As before, we can take a cutting from the tree to see a subset:
+
+```{r ATC-example1}
+cutting(h2a,"L01") |> plot()
+```
