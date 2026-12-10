@@ -10,7 +10,7 @@ reduce clutter from any plot of the tree, since it is the leaves
 ``` r
 span(h, ...)
 
-# S4 method for class 'mixedtree'
+# S4 method for class 'nicetree2'
 span(h, complement = FALSE)
 ```
 
@@ -31,7 +31,7 @@ span(h, complement = FALSE)
 ## Examples
 
 ``` r
-h <- mixedtree(spanner=FALSE)
+h <- nicetree2(spanner=FALSE)
 (h)
 #> 
 #>  total number of nodes:  1019
@@ -55,5 +55,5 @@ h2 <- span(h)
 #>  Root node :  root ( root )
 #>  First layer nodes : C09 V03 V01 N02 N01 B03 J01 A07 N03 B02 C02 L01 A08 D05 B01 J05 A05 H05 C01 H02 V04 C03 A06 R03 M05 A10 D02 L02 L03 L04 C10 S01 A16 D11 M09 G02 B06 N07 R07 H01 N06 N05 G03 A01 G04
 # keeps branches with leaves only
-# this is the default action when creating a mixedtree object
+# this is the default action when creating a nicetree2 object
 ```

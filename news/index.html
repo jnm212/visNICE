@@ -34,6 +34,12 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="visnice-development-version">visNICE (development version)<a class="anchor" aria-label="anchor" href="#visnice-development-version"></a></h2>
+<div class="section level3">
+<h3 id="major-changes-development-version">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-development-version"></a></h3>
+<ul><li><p>Created an additional class <code>nicetree2</code> which, instead of the NICE hierarchy, uses part of the ATC hierarchy to organise the results. This class inherits from nicetree and has similar methods including <code>cutting</code> and <code>plot</code>.</p></li>
+<li><p>Within the tree the treatments within the document name are linked to an ATC code where possible.</p></li>
+<li><p>This class has an associated method (<code>span</code>) that is used to prune out branches with no leaves. This is because there are many ATC branches which don’t have associated NICE documents, and would clutter up the graphs.</p></li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.0" id="visnice-100">visNICE 1.0.0<a class="anchor" aria-label="anchor" href="#visnice-100"></a></h2><p class="text-muted">CRAN release: 2026-11-25</p>

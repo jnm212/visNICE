@@ -10,7 +10,7 @@ first layer in the tree (children of the root node).
 # S4 method for class 'nicetree'
 show(object)
 
-# S4 method for class 'mixedtree'
+# S4 method for class 'nicetree2'
 show(object)
 ```
 
@@ -18,7 +18,7 @@ show(object)
 
 - object:
 
-  of class nicetree or mixedtree
+  of class nicetree or nicetree2
 
 ## Value
 

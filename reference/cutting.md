@@ -15,7 +15,7 @@ cutting(h, ...)
 # S4 method for class 'nicetree'
 cutting(h, nodelabel = NULL)
 
-# S4 method for class 'mixedtree'
+# S4 method for class 'nicetree2'
 cutting(h, nodelabel = NULL)
 ```
 
@@ -23,7 +23,7 @@ cutting(h, nodelabel = NULL)
 
 - h:
 
-  an object of class nicetree or mixedtree
+  an object of class nicetree or nicetree2
 
 - ...:
 
@@ -35,7 +35,7 @@ cutting(h, nodelabel = NULL)
 
 ## Value
 
-object of class nicetree or mixedtree
+object of class nicetree or nicetree2
 
 ## Examples
 
@@ -62,7 +62,7 @@ subh <- cutting(h, "CANCER")
 #> 
 #>  Root node :  CANCER ( Cancer )
 #>  First layer nodes : Bltc Blddc Babmc Brnc Brsc Crvc Clrc Cmoc Endc Gbct Hanc Lvrcnc Lngc Mtst Nrnt Ospc Ovrc Pncc Patc Prtc Prsc Rnlc Srcm Skncnc Stmc Thyc Uatc
-h2 <- mixedtree() |> cutting("L01")
+h2 <- nicetree2() |> cutting("L01")
 (h2)
 #> 
 #>  total number of nodes:  337
