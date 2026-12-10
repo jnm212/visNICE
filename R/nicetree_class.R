@@ -42,10 +42,10 @@ setClass("nicetree",
 #' @description A subtree is formed with the specified node at the root.
 #' This is a 'cutting': all nodes that are not descendents of the specified node are eliminated.
 #' The function returns a (smaller) tree, with the specified node as the root.
-#' @param h an object of class nicetree or mixedtree
+#' @param h an object of class nicetree or nicetree2
 #' @param nodelabel node of interest
 #' @rdname cutting
-#' @returns object of class nicetree or mixedtree
+#' @returns object of class nicetree or nicetree2
 #' @examples
 #' h <- nicetree()
 #' (h)
@@ -94,7 +94,7 @@ setMethod("cutting",
 
 #' @export
 #' @title plot the tree as a network graph
-#' @param x a tree (object of class nicetree or mixedtree)
+#' @param x a tree (object of class nicetree or nicetree2)
 #' @param circle whether or not to arrange graph over a circle
 #' @param add_text whether or not to label with textual info
 #' @param leaf_label whether or not leaf nodes will be labelled
@@ -285,7 +285,7 @@ setAs("nicetree", "data.frame",
 #' @title summarise tree object
 #' @description Prints to console the number of nodes and levels and a cross-table, excluding the root node.
 #' Also prints the root node and names of the first layer in the tree (children of the root node).
-#' @param object of class nicetree or mixedtree
+#' @param object of class nicetree or nicetree2
 #' @rdname show
 #' @returns prints summary to console
 #' @examples

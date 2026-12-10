@@ -2,12 +2,12 @@
 % Please edit documentation in R/mixedtree_class.R
 \name{span}
 \alias{span}
-\alias{span,mixedtree-method}
+\alias{span,nicetree2-method}
 \title{Prune tree to branches that span the tree}
 \usage{
 span(h, ...)
 
-\S4method{span}{mixedtree}(h, complement = FALSE)
+\S4method{span}{nicetree2}(h, complement = FALSE)
 }
 \arguments{
 \item{h}{a tree object}
@@ -21,12 +21,12 @@ Prunes the tree in such a way that only branches that span the tree (branches th
 The purpose is to reduce clutter from any plot of the tree, since it is the leaves (document titles) that are of interest.
 }
 \examples{
-h <- mixedtree(spanner=FALSE)
+h <- nicetree2(spanner=FALSE)
 (h)
 # make a tree with all branches present
 h2 <- span(h)
 (h2)
 # keeps branches with leaves only
-# this is the default action when creating a mixedtree object
+# this is the default action when creating a nicetree2 object
 
 }

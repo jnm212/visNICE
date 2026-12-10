@@ -1,4 +1,3 @@
-#TODO: move some of these functions to ancestral nicetree class - they will then be inherited here
 # NB: so far specification allows 3 levels only (3:5) or (2,3,5)
 
 setGeneric("leaves",  function(h,  ...){print(NULL)})
@@ -16,7 +15,7 @@ setGeneric("parents",  function(h,  ...){print(NULL)})
 #' @title class to represent a tree with ATC hierarchy but NICE documentation nodes
 #' @slot ATC bla
 #' @slot whichlevs bla
-setClass("mixedtree",
+setClass("nicetree2",
          representation(
            ATC="character",
            whichlevs="numeric"
@@ -31,10 +30,10 @@ setClass("mixedtree",
 #' @description see above
 #' @rdname cutting
 #' @examples
-#' h2 <- mixedtree() |> cutting("L01")
+#' h2 <- nicetree2() |> cutting("L01")
 #' (h2)
 setMethod("cutting",
-          signature=c("mixedtree"),
+          signature=c("nicetree2"),
 
           function (h, nodelabel=NULL) {
 
@@ -53,7 +52,7 @@ setMethod("cutting",
 
             dataf$pnode[dataf$lab==nodelabel] <- 0 #dataf$node[dataf$lab=="0"]
 
-            h2 <- new("mixedtree",
+            h2 <- new("nicetree2",
                       ATC = dataf$ATC,
                       whichlevs = h@whichlevs,
                       pnode = dataf$pnode,
@@ -77,10 +76,10 @@ setMethod("cutting",
 #' @param y not used
 #' @param ... arguments above
 #' @examples
-#' h2 <- mixedtree()
+#' h2 <- nicetree2()
 #' cutting(h2, "L01") |> plot(circle=FALSE)
 setMethod("plot",
-          "mixedtree",
+          "nicetree2",
           function(x, ...) {
             callNextMethod(x=x,
                            ...,
@@ -94,21 +93,21 @@ setMethod("plot",
 ## constructor
 
 #' @export
-#' @title constructor for mixedtree objects
-#' @details make a mixedtree
+#' @title constructor for nicetree2 objects
+#' @details make a nicetree2
 #' @param whichlevs currently a choice of ATC levels (2,3,5) or (3,4,5)
 #' @param spanner whether to return a tree containing only branches with leaves (default is TRUE)
 #' @param verbose whether to print details of processing to console (default is FALSE)
-#' @returns an object of class mixedtree
+#' @returns an object of class nicetree2
 #' @examples
-#' h <- mixedtree() #uses default ATC levels c(2,3,5)
-#' h2 <- mixedtree(whichlevs=c(3,4,5)) # alternative choice of levels
+#' h <- nicetree2() #uses default ATC levels c(2,3,5)
+#' h2 <- nicetree2(whichlevs=c(3,4,5)) # alternative choice of levels
 #'
-mixedtree <- function(whichlevs=c(2,3,5),
+nicetree2 <- function(whichlevs=c(2,3,5),
                       spanner=TRUE,
                       verbose=FALSE) {
 
-  if (!identical(whichlevs, c(3,4,5)) & !identical(whichlevs, c(2,3,5))) stop("respecify levels for mixedtree")
+  if (!identical(whichlevs, c(3,4,5)) & !identical(whichlevs, c(2,3,5))) stop("respecify levels for nicetree2")
   # TODO: nlev=3 so far but might want to allow e.g. 2:5
 
   # h <- visATC::atctree(schema="therapeutic")
@@ -163,7 +162,7 @@ mixedtree <- function(whichlevs=c(2,3,5),
     filter(!is.na(ATC))
 
 
-  # transpose ATC levels  atctree to (1,2,3) for mixedtree:
+  # transpose ATC levels  atctree to (1,2,3) for nicetree2:
   subdf <- subdf |>
     mutate(lev=forcats::as_factor(lev))
   subdf <- subdf |>
@@ -183,7 +182,7 @@ mixedtree <- function(whichlevs=c(2,3,5),
 
   subdf$lab[subdf$lab=="0"] <- "root"
 
-  h <- new("mixedtree",
+  h <- new("nicetree2",
             ATC = subdf$ATC,
             pnode = subdf$pnode,
             node = subdf$node,
@@ -217,7 +216,7 @@ mixedtree <- function(whichlevs=c(2,3,5),
 
 ######################################################
 
-setMethod("leaves", "mixedtree",
+setMethod("leaves", "nicetree2",
           function(h) {
             return(h@lab[h@lev==max(h@lev)])
           }
@@ -235,15 +234,15 @@ setMethod("leaves", "mixedtree",
 #' @param h a tree object
 #' @param complement return the tree complement instead (default is FALSE)
 #' @examples
-#' h <- mixedtree(spanner=FALSE)
+#' h <- nicetree2(spanner=FALSE)
 #' (h)
 #' # make a tree with all branches present
 #' h2 <- span(h)
 #' (h2)
 #' # keeps branches with leaves only
-#' # this is the default action when creating a mixedtree object
+#' # this is the default action when creating a nicetree2 object
 #'
-setMethod("span", "mixedtree",
+setMethod("span", "nicetree2",
           function(h, complement=FALSE) {
 
             subdf <- as(h, "data.frame")
@@ -260,7 +259,7 @@ setMethod("span", "mixedtree",
               subdf <- filter(subdf, !ATC %in% c(p1,p2,p3)) #keep only those nodes not present
             }
 
-            h2 <- new("mixedtree",
+            h2 <- new("nicetree2",
                       ATC = subdf$ATC,
                       pnode = subdf$pnode,
                       node = subdf$node,
@@ -278,7 +277,7 @@ setMethod("span", "mixedtree",
 )
 
 ######################################
-setMethod("parents", "mixedtree",
+setMethod("parents", "nicetree2",
           function(h, nodes) {
 
             if (any(diff(nchar(nodes)))!=0) stop("nodes of different lengths specified")
@@ -297,7 +296,7 @@ setMethod("parents", "mixedtree",
 ##################################
 
 
-setAs("mixedtree", "data.frame",
+setAs("nicetree2", "data.frame",
       function(from) {
 
         df <- data.frame(ATC=from@ATC,
@@ -317,7 +316,7 @@ setAs("mixedtree", "data.frame",
 #' @export
 #' @rdname show
 setMethod("show",
-          "mixedtree",
+          "nicetree2",
           function(object) {
             callNextMethod(object)
           }

@@ -3,24 +3,24 @@
 \name{cutting}
 \alias{cutting}
 \alias{cutting,nicetree-method}
-\alias{cutting,mixedtree-method}
+\alias{cutting,nicetree2-method}
 \title{take a cutting from a tree}
 \usage{
 cutting(h, ...)
 
 \S4method{cutting}{nicetree}(h, nodelabel = NULL)
 
-\S4method{cutting}{mixedtree}(h, nodelabel = NULL)
+\S4method{cutting}{nicetree2}(h, nodelabel = NULL)
 }
 \arguments{
-\item{h}{an object of class nicetree or mixedtree}
+\item{h}{an object of class nicetree or nicetree2}
 
 \item{...}{other parameters}
 
 \item{nodelabel}{node of interest}
 }
 \value{
-object of class nicetree or mixedtree
+object of class nicetree or nicetree2
 }
 \description{
 A subtree is formed with the specified node at the root.
@@ -34,6 +34,6 @@ h <- nicetree()
 (h)
 subh <- cutting(h, "CANCER")
 (subh)
-h2 <- mixedtree() |> cutting("L01")
+h2 <- nicetree2() |> cutting("L01")
 (h2)
 }

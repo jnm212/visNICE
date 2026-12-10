@@ -2,15 +2,15 @@
 % Please edit documentation in R/nicetree_class.R, R/mixedtree_class.R
 \name{show,nicetree-method}
 \alias{show,nicetree-method}
-\alias{show,mixedtree-method}
+\alias{show,nicetree2-method}
 \title{summarise tree object}
 \usage{
 \S4method{show}{nicetree}(object)
 
-\S4method{show}{mixedtree}(object)
+\S4method{show}{nicetree2}(object)
 }
 \arguments{
-\item{object}{of class nicetree or mixedtree}
+\item{object}{of class nicetree or nicetree2}
 }
 \value{
 prints summary to console

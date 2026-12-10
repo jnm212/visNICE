@@ -2,7 +2,7 @@
 % Please edit documentation in R/nicetree_class.R, R/mixedtree_class.R
 \name{plot,nicetree-method}
 \alias{plot,nicetree-method}
-\alias{plot,mixedtree-method}
+\alias{plot,nicetree2-method}
 \title{plot the tree as a network graph}
 \usage{
 \S4method{plot}{nicetree}(
@@ -20,7 +20,7 @@
   plotcheck = TRUE
 )
 
-\S4method{plot}{mixedtree}(x, y, ...)
+\S4method{plot}{nicetree2}(x, y, ...)
 }
 \arguments{
 \item{x}{a tree object}
@@ -64,6 +64,6 @@ Users can hover over nodes to display textual information that would otherwise c
 \examples{
 h <- nicetree()
 cutting(h, "SKINCO") |> plot()
-h2 <- mixedtree()
+h2 <- nicetree2()
 cutting(h2, "L01") |> plot(circle=FALSE)
 }
