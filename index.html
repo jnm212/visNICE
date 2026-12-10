@@ -31,6 +31,12 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
+<li><a class="dropdown-item" href="articles/using-visnice.html">using-visnice</a></li>
+  </ul>
+</li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -53,19 +59,10 @@
 <p>The goal of visNICE is to display the a list publications produced by NICE (UK National Institute for Health and Care Excellence) in the form of network graphs. The list of publications can be found (and browsed with list boxes) at:</p>
 <p><a href="https://www.nice.org.uk/guidance/conditions-and-diseases" class="external-link uri">https://www.nice.org.uk/guidance/conditions-and-diseases</a></p>
 <p>visNICE relates these results in a network form on a graph form as an alternative means of browsing.</p>
-<p>Each NICE report has a prefix which indicates its type, as follows:</p>
-<ul>
-<li>NG - Nice Guidance</li>
-<li>TA - Technology Assessment</li>
-<li>HST - Highly Specialised Technology</li>
-<li>CSG - Cancer Service Guideline</li>
-<li>HTG - HealthTech Guidance</li>
-<li>CG - Clinical Guideline</li>
-</ul>
 <p>The current version of visNICE organises the networks in two ways, either.</p>
 <ul>
-<li><p>in the hierarchy produced by NICE (with associated class <code>nicetree</code>).</p></li>
-<li><p>in a hierarchy determined by the Anatomical Therapeutic Classification (ATC) System, using a 3 level subset of the available 5 levels (with associated class <code>nicetree2</code>).</p></li>
+<li><p>in the hierarchy produced by NICE.</p></li>
+<li><p>in a hierarchy determined by the Anatomical Therapeutic Classification (ATC) System, using a 3 level subset of the available 5 levels.</p></li>
 </ul>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -99,7 +96,7 @@
 <span><span class="co">#&gt; Plotting the whole tree is too time-consuming; restricting to upper levels</span></span>
 <span><span class="co">#&gt; Remember you can hover over nodes to see text</span></span></code></pre></div>
 <p><img src="reference/figures/README-firstplot-1.png" width="100%"></p>
-<p>Now we can take a ‘cutting’ from the tree, which means there is less information to display, and the whole cutting or subtree will be shown. Here we choose urological conditions (UROLOG) as the root node. First we make a new smaller tree with the cutting command, summarise it, and then plot it. When used interactively, hovering over the nodes in the tree would show the listed reports.</p>
+<p>Now we can take a ‘cutting’ from the tree, which means there is less information to display, and the whole cutting or subtree will be shown. Here we choose urological conditions (UROLOG) as the root node. First we make a new smaller tree with the cutting command, summarise it, and then plot it.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">h_uro</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/cutting.html">cutting</a></span><span class="op">(</span><span class="va">h</span>, <span class="st">"UROLOG"</span><span class="op">)</span></span>
 <span><span class="va">h_uro</span></span>
@@ -115,56 +112,7 @@
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">h_uro</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Remember you can hover over nodes to see text</span></span></code></pre></div>
 <p><img src="reference/figures/README-example2-1.png" width="100%"></p>
-<p>You might want to look at a ‘more specific’ node. Here we use an alternative command with a pipe (|&gt;), to avoid creating an extra object (the smaller tree).</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span></span>
-<span><span class="fu"><a href="reference/cutting.html">cutting</a></span><span class="op">(</span><span class="va">h</span>, <span class="st">"Prsc"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Remember you can hover over nodes to see text</span></span></code></pre></div>
-<p><img src="reference/figures/README-example3-1.png" width="100%"></p>
-<p>Alternatively we can organise the hierarchy using the ATC system, which has potentially more informative as it has 5 levels. At the present time, <em>visNICE</em> allows for two options using a three-level hierarchy taken from the ATC (levels (3,4,5) or levels (2,3,5)).</p>
-<p>Using the ATC system requires matching the NICE document to an ATC code and a match is not guaranteed. All known unmatched documents can be reported to the console with the <code>verbose</code> argument, but they’re not plotted. Some drugs can be members of more than one ATC group.</p>
-<p>Also, at the present time combination therapies (which would match one-to-many to ATC codes) are dealt with by assuming the first drug in the report is the primary therapy and only this is matched to the ATC. The system makes an automated guess at what are combination therapies based on the report title, and these are marked with an asterisk in the leaf labels of the plots.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span></span>
-<span><span class="va">h2a</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/nicetree2.html">nicetree2</a></span><span class="op">(</span>whichlevs<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>,<span class="fl">3</span>,<span class="fl">5</span><span class="op">)</span><span class="op">)</span> </span>
-<span><span class="co"># the class &lt;nicetree2&gt; uses the ATC hierarchy</span></span>
-<span><span class="co">#default uses ATC levels 2,3,5</span></span>
-<span><span class="op">(</span><span class="va">h2a</span><span class="op">)</span> <span class="co">#summary</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  total number of nodes:  761</span></span>
-<span><span class="co">#&gt;  total number of levels (excluding 0):  3</span></span>
-<span><span class="co">#&gt;  number of nodes by level :</span></span>
-<span><span class="co">#&gt;   0   1   2   3 </span></span>
-<span><span class="co">#&gt;   1  45  62 654 </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  Root node :  root ( root )</span></span>
-<span><span class="co">#&gt;  First layer nodes : C09 V03 V01 N02 N01 B03 J01 A07 N03 B02 C02 L01 A08 D05 B01 J05 A05 H05 C01 H02 V04 C03 A06 R03 M05 A10 D02 L02 L03 L04 C10 S01 A16 D11 M09 G02 B06 N07 R07 H01 N06 N05 G03 A01 G04</span></span>
-<span></span>
-<span><span class="va">h2b</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/nicetree2.html">nicetree2</a></span><span class="op">(</span>whichlevs<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>,<span class="fl">4</span>,<span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co"># alternative choice of levels</span></span>
-<span><span class="op">(</span><span class="va">h2b</span><span class="op">)</span> <span class="co">#summary</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  total number of nodes:  846</span></span>
-<span><span class="co">#&gt;  total number of levels (excluding 0):  3</span></span>
-<span><span class="co">#&gt;  number of nodes by level :</span></span>
-<span><span class="co">#&gt;   0   1   2   3 </span></span>
-<span><span class="co">#&gt;   1  62 130 654 </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  Root node :  root ( root )</span></span>
-<span><span class="co">#&gt;  First layer nodes : C03D L01A V03A V01A N01A H01A H05B C01B N06A N03A S01E S01A L01B N02C A08A D05A N05A B01A A05A A10B H02A L01D J05A M05B A06A N07B L02B N05C H01C L03A L04A A07A A07E C10A L01F S01L C09X A16A B03X C02K L01X J01D C01E D11A V04C C03X M09A A10X G02C B06A N07X R07A G03X R03D H05A L01C D02B L01E N06B A01A G04B B02B</span></span>
-<span></span>
-<span><span class="va">h2a</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Remember you can hover over nodes to see text</span></span></code></pre></div>
-<p><img src="reference/figures/README-ATC-intro-1.png" width="100%"></p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">h2b</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span>circle<span class="op">=</span><span class="cn">F</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Remember you can hover over nodes to see text</span></span></code></pre></div>
-<p><img src="reference/figures/README-ATC-intro-2.png" width="100%"></p>
-<p>As before, we can take a cutting from the tree to see a subset:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/cutting.html">cutting</a></span><span class="op">(</span><span class="va">h2a</span>,<span class="st">"L01"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Remember you can hover over nodes to see text</span></span></code></pre></div>
-<p><img src="reference/figures/README-ATC-example1-1.png" width="100%"></p>
+<p>When used interactively, hovering over the nodes in the tree would show the listed reports. This function is enabled in the main article.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
