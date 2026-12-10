@@ -15,3 +15,7 @@ BugReports: https://github.com/jnm212/visNICE/issues
 Depends: 
     R (>= 4.1.0)
 RoxygenNote: 7.3.2
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
